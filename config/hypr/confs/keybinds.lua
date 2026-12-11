@@ -16,7 +16,10 @@ local home    = os.getenv("HOME")
 local scripts = home .. "/.config/hypr/scripts"
 
 -- Programs
-local terminal      = "kitty"
+-- -1: open new windows in the already running kitty process instead of
+-- starting a new one each time (near-instant). If that process crashes, all
+-- of its windows close with it.
+local terminal      = "kitty -1"
 local file_man      = "nautilus"
 local term_file_man = "yazi"
 local pypr          = "/usr/bin/pypr-client"

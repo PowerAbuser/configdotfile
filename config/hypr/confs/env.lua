@@ -48,6 +48,12 @@ hl.env(
 	}, ":")
 )
 
+-- kitty runs its bundled Python with -OO, which looks for *.opt-2.pyc files.
+-- Ubuntu's kitty package only ships plain *.pyc, and /usr/lib is read-only, so
+-- kitty recompiled all of its Python code on every launch (~3s). Write the
+-- bytecode cache to a user-writable dir instead. Other Python programs use it too.
+hl.env("PYTHONPYCACHEPREFIX", os.getenv("HOME") .. "/.cache/pycache")
+
 -- Firefox
 hl.env("MOZ_ENABLE_WAYLAND", "1")
 
