@@ -2,7 +2,7 @@
 
 format = """
 [](red)\
-$os\
+[󰕈](bg:red fg:crust)\
 $username\
 [](bg:peach fg:red)\
 $directory\
@@ -32,7 +32,7 @@ palette = 'catppuccin_mocha'
 continuation_prompt = "[▸](dimmed white)"
 add_newline = true
 
-command_timeout = 300000
+command_timeout = 1000
 
 [character]
 format = "$symbol "
@@ -53,8 +53,10 @@ style = "bold italic bright-purple"
 symbol = "⋈┈"
 disabled = false
 
+# The os module shells out to lsb_release (~60ms) on every prompt, so the
+# Ubuntu icon is hardcoded in `format` above instead.
 [os]
-disabled = false
+disabled = true
 style = "bg:red fg:crust"
 
 [os.symbols]
